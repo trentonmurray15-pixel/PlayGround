@@ -74,7 +74,8 @@ HTML
 fi
 
 WEB_META_DIR="${OPENCODE_WEB_DIR:-/home/runner/work/_temp/omgithub-web}"
-/usr/bin/time -p mkdir -p "$WEB_META_DIR"
-/usr/bin/time -p node -e 'const fs=require("node:fs");const path=require("node:path");const value={project:process.argv[1],directory:process.argv[2]};fs.writeFileSync(process.argv[3],JSON.stringify(value));' "$PROJECT_DIR" "$STATIC_DIR" "$WEB_META_DIR/deployment-output.json"
+DEPLOYMENT_OUTPUT="/home/runner/work/_temp/omgithub-web/deployment-output.json"
+/usr/bin/time -p mkdir -p "$WEB_META_DIR" "$(dirname "$DEPLOYMENT_OUTPUT")"
+/usr/bin/time -p node -e 'const fs=require("node:fs");const value={project:process.argv[1],directory:process.argv[2]};fs.writeFileSync(process.argv[3],JSON.stringify(value));' "$PROJECT_DIR" "$STATIC_DIR" "$DEPLOYMENT_OUTPUT"
 echo "Serving $STATIC_DIR on 0.0.0.0:$PORT"
 /usr/bin/time -p python3 -m http.server "$PORT" --bind 0.0.0.0 --directory "$STATIC_DIR"

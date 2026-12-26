@@ -26,7 +26,7 @@ let parsed;
 try { parsed = new URL(target); } catch { throw new Error(`CAPTURE_URL is not an absolute URL: ${target}`); }
 if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('CAPTURE_URL must use http or https.');
 mkdirSync(output, { recursive: true });
-const readySelector = process.env.CAPTURE_READY_SELECTOR || '#game-root';
+const readySelector = process.env.CAPTURE_READY_SELECTOR || 'main.app';
 const duration = async (label, task) => {
   const start = process.hrtime.bigint();
   try { return await task(); }
